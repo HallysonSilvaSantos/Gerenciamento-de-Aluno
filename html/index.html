@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DevTech Academy — Gerenciamento de Alunos</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="./css/pro.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Cabeçalho -->
+    <header style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+      <h1 style="margin:0; font-size:22px;">Gerenciamento de Alunos <span class="badge">Online</span></h1>
+      <div style="display:flex; gap:8px;">
+        <!-- Botão opcional para exportações se você usar no app.js -->
+        <button class="btn" id="btn-export" type="button">Exportar</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Card: Formulário -->
+      <section class="card col-8" aria-labelledby="titulo-form">
+        <div class="card-header">
+          <h3 id="titulo-form">Cadastro de Aluno</h3>
+        </div>
+        <div class="card-body">
+          <form id="form-aluno" autocomplete="off" novalidate>
+            <div class="field">
+              <label for="nome">Nome</label>
+              <input id="nome" name="nome" type="text" class="field-control" required />
+              <small class="field-help">Obrigatório</small>
+            </div>
+
+            <div class="field">
+              <label for="idade">Idade</label>
+              <input id="idade" name="idade" type="number" min="1" class="field-control" required />
+            </div>
+
+            <div class="field">
+              <label for="curso">Curso</label>
+              <select id="curso" name="curso" class="field-control" required>
+                <option value="" disabled selected>Selecione...</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="Python">Python</option>
+                <option value="Java">Java</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="notaFinal">Nota Final</label>
+              <input id="notaFinal" name="notaFinal" type="number" step="0.01" min="0" max="10" class="field-control" required />
+            </div>
+
+            <input type="hidden" id="editIndex" value="-1" />
+
+            <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+              <button type="button" id="btn-cancelar" class="btn" hidden>Cancelar edição</button>
+              <button type="submit" id="btn-salvar" class="btn btn-primary">Cadastrar</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Card: Tabela -->
+      <section class="card col-4" aria-labelledby="titulo-tabela">
+        <div class="card-header">
+          <h3 id="titulo-tabela">Alunos Cadastrados</h3>
+        </div>
+        <div class="card-body">
+          <table id="tabela-alunos" class="table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nome</th>
+                <th>Idade</th>
+                <th>Curso</th>
+                <th>Nota</th>
+                <th>Aprovado?</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Card: Relatórios (linha inteira) -->
+      <section class="card col-12" aria-labelledby="titulo-rel">
+        <div class="card-header">
+          <h3 id="titulo-rel">Relatórios</h3>
+        </div>
+        <div class="card-body">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <button id="rel-aprovados" class="btn" type="button">Listar aprovados (nota ≥ 7)</button>
+            <button id="rel-media-notas" class="btn" type="button">Média das notas</button>
+            <button id="rel-media-idades" class="btn" type="button">Média das idades</button>
+            <button id="rel-ordem-nomes" class="btn" type="button">Nomes em ordem alfabética</button>
+            <button id="rel-qtd-por-curso" class="btn" type="button">Quantidade por curso</button>
+          </div>
+          <pre id="saida-relatorios" style="margin:0;"></pre>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="__toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="../js/app.js"></script>
+  <!-- helpers visuais (opcional, mas recomendado): showToast/validateRequired -->
+  <script src="../js/pro-helpers.js"></script>
+</body>
+</html>
